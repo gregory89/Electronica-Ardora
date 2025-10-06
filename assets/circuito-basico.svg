@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="900" height="240">
+  <defs>
+    <style>
+      .blk { fill:#ffffff; stroke:#111827; stroke-width:2.5; }
+      .ttl { font:700 18px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#0f172a; }
+      .tag { font:12px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#475569; }
+      .wire { stroke:#111827; stroke-width:3; }
+      .arrow { marker-end:url(#arrow); }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#111827" />
+    </marker>
+  </defs>
+
+  <text class="ttl" x="20" y="28">Circuito básico: Batería → Interruptor → Resistencia → LED</text>
+
+  <!-- Batería -->
+  <g transform="translate(20,60)">
+    <rect class="blk" x="0" y="0" width="180" height="80" rx="10"/>
+    <text class="ttl" x="16" y="36">Batería</text>
+    <text class="tag" x="16" y="58">Fuente 3V/5V</text>
+  </g>
+
+  <!-- Interruptor -->
+  <g transform="translate(240,60)">
+    <rect class="blk" x="0" y="0" width="200" height="80" rx="10"/>
+    <text class="ttl" x="16" y="36">Interruptor</text>
+    <text class="tag" x="16" y="58">Abre / cierra circuito</text>
+  </g>
+
+  <!-- Resistencia -->
+  <g transform="translate(480,60)">
+    <rect class="blk" x="0" y="0" width="200" height="80" rx="10"/>
+    <text class="ttl" x="16" y="36">Resistencia</text>
+    <text class="tag" x="16" y="58">Limita corriente</text>
+  </g>
+
+  <!-- LED -->
+  <g transform="translate(720,60)">
+    <rect class="blk" x="0" y="0" width="160" height="80" rx="10"/>
+    <text class="ttl" x="16" y="36">LED</text>
+    <text class="tag" x="16" y="58">Polaridad y 220 Ω</text>
+  </g>
+
+  <!-- Cables -->
+  <path class="wire arrow" d="M200 100 H240" />
+  <path class="wire arrow" d="M440 100 H480" />
+  <path class="wire arrow" d="M680 100 H720" />
+  <path class="wire" d="M800 140 V200 H60 V140" />
+  <path class="wire arrow" d="M60 140 V100 H20" />
+</svg>
+

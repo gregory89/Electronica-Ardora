@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maestro Gregorio Nuñez y Gabriela Paulino — Electrónica y Robótica</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Actividades interactivas de pensamiento lógico aplicadas a electrónica y robótica para estudiantes de secundaria.">
+</head>
+<body>
+    <header class="site-header" role="banner">
+        <div class="container" style="display:flex;align-items:center;gap:12px;">
+            <img src="assets/robot.svg" alt="Robot" width="40" height="40"/>
+            <div>
+                <h1>Maestro Gregorio Nuñez y Gabriela Paulino</h1>
+                <p>Electrónica y Robótica · Pensamiento lógico para secundaria</p>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="container" role="main">
+        <section class="intro" aria-labelledby="intro-title">
+            <h2 id="intro-title">Instrucciones</h2>
+            <p>
+                Responde las actividades sobre conceptos básicos de electrónica y robótica. Al final verás tu puntaje y podrás reiniciar.
+                Lee con atención, justifica cuando se te pida y verifica tus respuestas antes de enviar.
+            </p>
+            <div class="progress" aria-label="Progreso">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p class="muted" id="progress-text">Progreso: 0%</p>
+        </section>
+
+        <form id="actividad-form" novalidate>
+            <!-- Actividad 1: Verdadero / Falso -->
+            <section class="card" aria-labelledby="vf-title">
+                <h3 id="vf-title" style="display:flex;align-items:center;gap:8px;"><img src="assets/sensors.svg" alt="Icono" width="22" height="22"> 1) Verdadero / Falso</h3>
+                <p class="subtitle">Marca V o F según corresponda.</p>
+                <div class="vf-list">
+                    <fieldset class="vf-item" aria-labelledby="vf1-label">
+                        <legend id="vf1-label">1. Un circuito en serie interrumpe todo el flujo si un componente se abre.</legend>
+                        <label><input type="radio" name="vf1" value="V"> V</label>
+                        <label><input type="radio" name="vf1" value="F"> F</label>
+                        <output class="feedback" aria-live="polite"></output>
+                    </fieldset>
+                    <fieldset class="vf-item" aria-labelledby="vf2-label">
+                        <legend id="vf2-label">2. Un sensor ultrasónico mide temperatura con alta precisión.</legend>
+                        <label><input type="radio" name="vf2" value="V"> V</label>
+                        <label><input type="radio" name="vf2" value="F"> F</label>
+                        <output class="feedback" aria-live="polite"></output>
+                    </fieldset>
+                    <fieldset class="vf-item" aria-labelledby="vf3-label">
+                        <legend id="vf3-label">3. Los actuadores convierten señales eléctricas en movimiento o acción.</legend>
+                        <label><input type="radio" name="vf3" value="V"> V</label>
+                        <label><input type="radio" name="vf3" value="F"> F</label>
+                        <output class="feedback" aria-live="polite"></output>
+                    </fieldset>
+                </div>
+            </section>
+
+            
+
+            <!-- Actividad 3: Relacionar (arrastrar y soltar) -->
+            <section class="card" aria-labelledby="match-title">
+                <h3 id="match-title" style="display:flex;align-items:center;gap:8px;"><img src="assets/sensors.svg" alt="Icono" width="22" height="22"> 2) Relacionar conceptos</h3>
+                <p class="subtitle">Arrastra cada término hacia su definición.</p>
+                <div class="match">
+                    <div class="match-left" aria-label="Términos" role="list">
+                        <div class="draggable" draggable="true" data-key="sensor" role="listitem" aria-grabbed="false">Sensor</div>
+                        <div class="draggable" draggable="true" data-key="actuador" role="listitem" aria-grabbed="false">Actuador</div>
+                        <div class="draggable" draggable="true" data-key="microcontrolador" role="listitem" aria-grabbed="false">Microcontrolador</div>
+                        <div class="draggable" draggable="true" data-key="puente-h" role="listitem" aria-grabbed="false">Puente H</div>
+                    </div>
+                    <div class="match-right" aria-label="Definiciones" role="list">
+                        <div class="dropzone" data-accept="microcontrolador" role="listitem">Unidad que procesa señales y ejecuta instrucciones.</div>
+                        <div class="dropzone" data-accept="sensor" role="listitem">Elemento que mide magnitudes del entorno.</div>
+                        <div class="dropzone" data-accept="actuador" role="listitem">Convierte señales en movimiento o acción.</div>
+                        <div class="dropzone" data-accept="puente-h" role="listitem">Circuito para invertir el sentido de giro de un motor DC.</div>
+                    </div>
+                </div>
+                <output class="feedback" aria-live="polite"></output>
+            </section>
+
+            <!-- Actividad 4: Selección sencilla (Checkbox) -->
+            <section class="card" aria-labelledby="sensores-title">
+                <h3 id="sensores-title" style="display:flex;align-items:center;gap:8px;"><img src="assets/sensors.svg" alt="Icono" width="22" height="22"> 3) Identifica los sensores</h3>
+                <p class="subtitle">Marca únicamente los dispositivos que son sensores. No marques actuadores ni componentes pasivos.</p>
+                <fieldset class="om-item" aria-labelledby="sensores-title">
+                    <div class="selection-grid" id="sensores-grid">
+                        <label class="img-option"><input type="checkbox" name="s4_ultra" value="1"><img src="assets/ultrasonico.svg" alt="Ultrasónico" width="32" height="32"><span>Ultrasónico</span></label>
+                        <label class="img-option"><input type="checkbox" name="s4_ir" value="1"><img src="assets/ir.svg" alt="IR" width="32" height="32"><span>Infrarrojo reflectivo</span></label>
+                        <label class="img-option"><input type="checkbox" name="s4_ldr" value="1"><img src="assets/ldr.svg" alt="LDR" width="32" height="32"><span>LDR</span></label>
+                        <label class="img-option"><input type="checkbox" name="s4_res" value="1"><img src="assets/sensors.svg" alt="Resistencia" width="32" height="32"><span>Resistencia</span></label>
+                        <label class="img-option"><input type="checkbox" name="s4_trans" value="1"><img src="assets/sensors.svg" alt="Transistor" width="32" height="32"><span>Transistor</span></label>
+                        <label class="img-option"><input type="checkbox" name="s4_motor" value="1"><img src="assets/robot.svg" alt="Motor" width="32" height="32"><span>Motor DC</span></label>
+                    </div>
+                </fieldset>
+                <output class="feedback" aria-live="polite"></output>
+            </section>
+
+            <!-- Actividad 5: Caso de sensores (múltiple con justificación) -->
+            <section class="card" aria-labelledby="case-title">
+                <h3 id="case-title" style="display:flex;align-items:center;gap:8px;"><img src="assets/sensors.svg" alt="Icono" width="22" height="22"> 4) Caso: Selección de sensores</h3>
+                <p class="subtitle">Un robot debe evitar obstáculos y medir la distancia al frente en interiores. ¿Qué combinación es más adecuada?</p>
+                <fieldset class="om-item" aria-labelledby="case1-label">
+                    <legend id="case1-label">Elige la mejor opción:</legend>
+                    <label><input type="radio" name="case1" value="a"> PIR + LDR</label>
+                    <label><input type="radio" name="case1" value="b"> Ultrasónico + Infrarrojo</label>
+                    <label><input type="radio" name="case1" value="c"> DHT11 + Acelerómetro</label>
+                </fieldset>
+                <label for="case-just">Justifica brevemente tu elección (2-3 oraciones):</label>
+                <textarea id="case-just" name="caseJust" rows="3" placeholder="Escribe aquí tu razonamiento..."></textarea>
+                <output class="feedback" aria-live="polite"></output>
+            </section>
+
+            <div class="actions">
+                <button type="button" id="btn-evaluar">Evaluar</button>
+                <button type="reset" id="btn-reiniciar">Reiniciar</button>
+                <button type="button" id="btn-descargar">Descargar resultados</button>
+            </div>
+
+            <!-- Actividad extra: Armar diagrama en bloques (interactivo) -->
+            <section class="card" aria-labelledby="bloques-title">
+                <h3 id="bloques-title" style="display:flex;align-items:center;gap:8px;"><img src="assets/sensors.svg" alt="Icono" width="22" height="22"> Extra) Forma el diagrama en bloques</h3>
+                <p class="subtitle">Arrastra cada bloque al lugar correcto: Sensores → Control → Actuadores → Alimentación. Nota: hay distractores. (2 puntos si está perfecto)</p>
+                <div class="match">
+                    <div class="match-left" aria-label="Bloques" role="list">
+                        <div class="draggable" draggable="true" data-key="bloq-sensores" role="listitem" aria-grabbed="false" style="display:flex;align-items:center;gap:8px;"><img src="assets/ir.svg" alt="Sensores" width="22" height="22"> Sensores</div>
+                        <div class="draggable" draggable="true" data-key="bloq-control" role="listitem" aria-grabbed="false" style="display:flex;align-items:center;gap:8px;"><img src="assets/robot.svg" alt="Control" width="22" height="22"> Control</div>
+                        <div class="draggable" draggable="true" data-key="bloq-actuadores" role="listitem" aria-grabbed="false" style="display:flex;align-items:center;gap:8px;"><img src="assets/robot.svg" alt="Actuadores" width="22" height="22"> Actuadores</div>
+                        <div class="draggable" draggable="true" data-key="bloq-alimentacion" role="listitem" aria-grabbed="false" style="display:flex;align-items:center;gap:8px;"><img src="assets/bateria.svg" alt="Alimentación" width="22" height="22"> Alimentación</div>
+                        <div class="draggable" draggable="true" data-key="bloq-carcasa" role="listitem" aria-grabbed="false" style="display:flex;align-items:center;gap:8px;"><img src="assets/robot.svg" alt="Carcasa" width="22" height="22"> Carcasa</div>
+                        <div class="draggable" draggable="true" data-key="bloq-comunicaciones" role="listitem" aria-grabbed="false" style="display:flex;align-items:center;gap:8px;"><img src="assets/sensors.svg" alt="Comunicaciones" width="22" height="22"> Comunicaciones</div>
+                    </div>
+                    <div class="match-right" aria-label="Posiciones" role="list">
+                        <div class="dropzone" data-accept="bloq-sensores" role="listitem">Posición 1: Sensores</div>
+                        <div class="dropzone" data-accept="bloq-control" role="listitem">Posición 2: Control</div>
+                        <div class="dropzone" data-accept="bloq-actuadores" role="listitem">Posición 3: Actuadores</div>
+                        <div class="dropzone" data-accept="bloq-alimentacion" role="listitem">Posición 4: Alimentación</div>
+                    </div>
+                </div>
+                <output class="feedback" aria-live="polite"></output>
+            </section>
+
+            <!-- Mini-actividad: Circuito básico en bloques (interactivo, con puntaje) -->
+            <section class="card" aria-labelledby="circuito-title">
+                <h3 id="circuito-title" style="display:flex;align-items:center;gap:8px;"><img src="assets/sensors.svg" alt="Icono" width="22" height="22"> Mini) Circuito básico en bloques</h3>
+                <p class="subtitle">Orden correcto: Batería → Interruptor → Resistencia → LED. Nota: hay distractores. (2 puntos si está perfecto)</p>
+                <div class="match">
+                    <div class="match-left" aria-label="Bloques de circuito" role="list">
+                        <div class="draggable" draggable="true" data-key="c-bateria" role="listitem" aria-grabbed="false" style="display:flex;align-items:center;gap:8px;"><img src="assets/bateria.svg" alt="Batería" width="22" height="22"> Batería</div>
+                        <div class="draggable" draggable="true" data-key="c-interruptor" role="listitem" aria-grabbed="false" style="display:flex;align-items:center;gap:8px;"><img src="assets/interruptor.svg" alt="Interruptor" width="22" height="22"> Interruptor</div>
+                        <div class="draggable" draggable="true" data-key="c-resistencia" role="listitem" aria-grabbed="false" style="display:flex;align-items:center;gap:8px;"><img src="assets/resistencia.svg" alt="Resistencia" width="22" height="22"> Resistencia</div>
+                        <div class="draggable" draggable="true" data-key="c-led" role="listitem" aria-grabbed="false" style="display:flex;align-items:center;gap:8px;"><img src="assets/led.svg" alt="LED" width="22" height="22"> LED</div>
+                        <div class="draggable" draggable="true" data-key="c-fusible" role="listitem" aria-grabbed="false" style="display:flex;align-items:center;gap:8px;"><img src="assets/resistencia.svg" alt="Fusible" width="22" height="22"> Fusible</div>
+                        <div class="draggable" draggable="true" data-key="c-cable" role="listitem" aria-grabbed="false" style="display:flex;align-items:center;gap:8px;"><img src="assets/sensors.svg" alt="Cable" width="22" height="22"> Cable</div>
+                    </div>
+                    <div class="match-right" aria-label="Posiciones del circuito" role="list">
+                        <div class="dropzone" data-accept="c-bateria" role="listitem">Posición 1: Batería</div>
+                        <div class="dropzone" data-accept="c-interruptor" role="listitem">Posición 2: Interruptor</div>
+                        <div class="dropzone" data-accept="c-resistencia" role="listitem">Posición 3: Resistencia</div>
+                        <div class="dropzone" data-accept="c-led" role="listitem">Posición 4: LED</div>
+                    </div>
+                </div>
+                <output class="feedback" aria-live="polite"></output>
+            </section>
+        </form>
+
+        <section class="resultado card" aria-live="polite" aria-atomic="true">
+            <h3>Puntaje</h3>
+            <p id="puntaje">Sin evaluar</p>
+            <details>
+                <summary>Rúbrica</summary>
+                <ul>
+                    <li>V/F: 4 puntos</li>
+                    <li>Relacionar: 12 puntos</li>
+                    <li>Selección de sensores: 8 puntos</li>
+                    <li>Caso: 6 puntos (elección + justificación)</li>
+                    <li>Actividades extra (bloques + circuito): 4 puntos</li>
+                </ul>
+                <p>Puntaje máximo: 30 puntos</p>
+            </details>
+        </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <small>Actividad educativa creada para secundaria • Libre de uso educativo</small>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+    <noscript>Activa JavaScript para realizar la actividad.</noscript>
+</body>
+</html>
+
+

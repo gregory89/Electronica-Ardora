@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portada — Maestro Gregorio Nuñez y Gabriela Paulino</title>
+    <style>
+        :root{ --bg:#0f172a; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --accent:#22c55e; --border:#1f2937; }
+        *{ box-sizing:border-box; }
+        body{ margin:0; font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial; background:linear-gradient(180deg,#0b1220 0%, var(--bg) 100%); color:var(--text); }
+        .container{ width:min(100%, 980px); margin:0 auto; padding:24px 16px; }
+        header{ padding:32px 0 12px; }
+        .hero{ position:relative; border:1px solid var(--border); border-radius:20px; padding:24px; background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.00)), var(--card); box-shadow:0 10px 30px rgba(0,0,0,0.35); display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center; }
+        .hero::before{ content:""; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none; background:radial-gradient(600px 200px at 0% 0%, rgba(34,197,94,0.25), transparent 60%), radial-gradient(600px 200px at 100% 0%, rgba(14,165,233,0.25), transparent 60%); opacity:0.25; }
+        h1{ margin:0 0 6px; }
+        p.muted{ color:var(--muted); margin:0 0 10px; }
+        .cards{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:16px; }
+        .card{ position:relative; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00)), var(--card); border:1px solid var(--border); border-radius:16px; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,0.35); transition:transform 200ms ease, box-shadow 200ms ease; }
+        .card:hover{ transform:translateY(-3px); box-shadow:0 16px 40px rgba(0,0,0,0.45); }
+        a.button{ display:inline-block; background:#10b981; color:#062a22; padding:10px 14px; font-weight:700; border-radius:10px; text-decoration:none; transition:transform 160ms ease, box-shadow 160ms ease; }
+        a.button:hover{ transform:translateY(-1px); box-shadow:0 8px 18px rgba(0,0,0,0.35); }
+        .guide ul{ margin:8px 0; padding-left:18px; }
+        footer{ color:var(--muted); padding:24px 0; }
+        @media (max-width: 780px){ .cards{ grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="hero">
+                <div>
+                    <h1>Maestro Gregorio Nuñez y Gabriela Paulino</h1>
+                    <p class="muted">Electrónica y Robótica — Pensamiento lógico (Secundaria)</p>
+                    <a class="button" href="index.html">Comenzar actividad</a>
+                </div>
+                <img src="assets/robot.svg" alt="Robot" width="120" height="120" style="filter: drop-shadow(0 6px 18px rgba(0,0,0,0.4));"/>
+            </div>
+        </header>
+
+        <section class="cards">
+            <div class="card">
+                <h2 style="display:flex;align-items:center;gap:8px;"><img src="assets/sensors.svg" alt="Sensores" width="28" height="28"> Actividad digital (interactiva)</h2>
+                <p>Incluye V/F, opción múltiple, relacionar, ordenar y caso con justificación. Puntaje total: 16 puntos.</p>
+                <p><a class="button" href="index.html">Abrir actividad digital</a></p>
+            </div>
+            <div class="card">
+                <h2>Actividad creativa imprimible</h2>
+                <p>Hoja para imprimir: tarjetas recortables, plantilla de pseudocódigo, diagrama y rúbrica.</p>
+                <p><a class="button" href="actividad-imprimible.html">Abrir versión imprimible</a></p>
+            </div>
+            <div class="card guide">
+                <h2>Guía breve para el docente</h2>
+                <ul>
+                    <li>Usa primero la actividad digital como diagnóstico (15–20 min).</li>
+                    <li>Luego, actividad creativa (30–40 min) en equipos de 2–3.</li>
+                    <li>Evaluación: 16 pts digital + 16 pts imprimible (si se usa rúbrica completa).</li>
+                    <li>Extensión: limitar presupuesto de componentes o energía para fomentar trade-offs.</li>
+                    <li>Accesibilidad: permite justificar oralmente si es necesario.</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer>
+            <small>Portada índice • Libre uso educativo</small>
+        </footer>
+    </div>
+</body>
+</html>
+
+
